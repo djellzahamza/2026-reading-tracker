@@ -7,22 +7,18 @@ function saveBooks() {
 }
 
 function addBook() {
-    const title = document.getElementById("title").value;
-    const duration = document.getElementById("duration").value;
-    const month = document.getElementById("month").value;
+    const title    = document.getElementById("title").value.trim();
+    const author   = document.getElementById("author").value.trim();
+    const duration = document.getElementById("duration").value.trim();
+    const month    = document.getElementById("month").value;
+    const language = document.getElementById("language").value;
 
-    if (title === "" || duration === "" || month === "") {
+    if (!title || !author || !duration || !month || !language) {
         alert("Please fill all fields 💕");
         return;
     }
 
-    const book = {
-        title,
-        duration,
-        month
-    };
-
-    books.push(book);
+    books.push({ title, author, duration, month, language });
     saveBooks();
     renderBooks();
     clearForm();
@@ -46,53 +42,89 @@ function deleteBook(index) {
 }
 
 function clearForm() {
-    document.getElementById("title").value = "";
+    document.getElementById("title").value    = "";
+    document.getElementById("author").value   = "";
     document.getElementById("duration").value = "";
-    document.getElementById("month").value = "";
+    document.getElementById("month").value    = "";
+    document.getElementById("language").value = "";
 }
 
-function updateProgress(total) {
+function renderBookList() {
+    const bookList = document.getElementById("bookList");
+    bookList.innerHTML = "";
+
+    books.forEach((book, index) => {
+        const info = document.createElement("span");
+        info.className = "book-info";
+        info.textContent = `${book.title} by ${book.author} — ${book.duration} — ${book.month} — ${book.language}`;
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "edit-btn";
+        editBtn.textContent = "✏";
+        editBtn.dataset.testid = `edit-btn-${index}`;
+        editBtn.onclick = () => editBook(index);
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "delete-btn";
+        deleteBtn.textContent = "🗑";
+        deleteBtn.dataset.testid = `delete-btn-${index}`;
+        deleteBtn.onclick = () => deleteBook(index);
+
+        const li = document.createElement("li");
+        li.dataset.testid = `book-item-${index}`;
+        li.append(info, editBtn, deleteBtn);
+        bookList.appendChild(li);
+    });
+}
+
+function renderMonthlySummary() {
+    const monthlySummary = document.getElementById("monthlySummary");
+    monthlySummary.innerHTML = "";
+
+    const monthCounts = books.reduce((acc, book) => {
+        acc[book.month] = (acc[book.month] || 0) + 1;
+        return acc;
+    }, {});
+
+    for (const [month, count] of Object.entries(monthCounts)) {
+        const p = document.createElement("p");
+        p.textContent = `${month}: ${count} books`;
+        p.dataset.testid = `month-summary-${month.toLowerCase()}`;
+        monthlySummary.appendChild(p);
+    }
+}
+
+function renderLanguageSummary() {
+    const container = document.getElementById("languageSummary");
+    container.innerHTML = "";
+
+    const counts = books.reduce((acc, book) => {
+        if (book.language) acc[book.language] = (acc[book.language] || 0) + 1;
+        return acc;
+    }, {});
+
+    for (const [lang, count] of Object.entries(counts)) {
+        const p = document.createElement("p");
+        p.textContent = `${lang}: ${count} book${count !== 1 ? "s" : ""}`;
+        p.dataset.testid = `language-summary-${lang.toLowerCase()}`;
+        container.appendChild(p);
+    }
+}
+
+function renderProgress() {
+    const total   = books.length;
     const percent = Math.min((total / goal) * 100, 100);
 
     document.getElementById("progressFill").style.width = percent + "%";
     document.getElementById("progressText").textContent = `${total} / ${goal}`;
+    document.getElementById("yearTotal").textContent    = total;
 }
 
 function renderBooks() {
-    const bookList = document.getElementById("bookList");
-    const monthlySummary = document.getElementById("monthlySummary");
-    const yearTotal = document.getElementById("yearTotal");
-
-    bookList.innerHTML = "";
-    monthlySummary.innerHTML = "";
-
-    let monthCounts = {};
-    let total = books.length;
-
-    books.forEach((book, index) => {
-        const li = document.createElement("li");
-
-        li.innerHTML = `
-            ${book.title} - ${book.duration} - ${book.month}
-            <button class="edit-btn" onclick="editBook(${index})">✏</button>
-            <button class="delete-btn" onclick="deleteBook(${index})">🗑</button>
-        `;
-
-        bookList.appendChild(li);
-
-        monthCounts[book.month] = (monthCounts[book.month] || 0) + 1;
-    });
-
-    for (let month in monthCounts) {
-        const p = document.createElement("p");
-        p.textContent = `${month}: ${monthCounts[month]} books`;
-        monthlySummary.appendChild(p);
-    }
-
-    yearTotal.textContent = total;
-
-    updateProgress(total);
+    renderBookList();
+    renderMonthlySummary();
+    renderLanguageSummary();
+    renderProgress();
 }
-
 
 renderBooks();

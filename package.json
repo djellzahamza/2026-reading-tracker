@@ -1,0 +1,7 @@
+{
+  "name": "2026-reading-tracker",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "npx live-server --browser=\"Google Chrome\""
+  }
+}

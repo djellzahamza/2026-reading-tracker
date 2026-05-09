@@ -1,85 +1,259 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #ffe6f2;
-    text-align: center;
-    padding: 20px;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-h1 {
-    color: #ff4da6;
-}
-
-.form-container {
-    margin-bottom: 20px;
-}
-
-input, select {
-    padding: 10px;
-    margin: 5px;
-    border: 2px solid #ff99cc;
-    border-radius: 8px;
-}
-
-button {
-    padding: 10px 15px;
-    background-color: #ff66b2;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #ff3385;
-}
-
-ul {
-    list-style: none;
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
     padding: 0;
 }
 
-li {
-    background-color: #fff0f5;
-    margin: 5px;
-    padding: 10px;
-    border-radius: 8px;
+:root {
+    --pink-50:  #fff0f6;
+    --pink-100: #ffe0ed;
+    --pink-200: #ffc2d9;
+    --pink-400: #f472b6;
+    --pink-500: #ec4899;
+    --pink-600: #db2777;
+    --pink-900: #4a0026;
+    --surface:  #ffffff;
+    --text:     #1e0a14;
+    --muted:    #7d4f65;
+    --radius:   14px;
+    --shadow:   0 4px 24px rgba(236, 72, 153, 0.10);
+}
 
-    /* ✨ Make buttons sit nicely next to text */
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #fff0f6 0%, #fce7f3 60%, #fdf2f8 100%);
+    min-height: 100vh;
+    color: var(--text);
+    padding: 40px 20px 80px;
+}
+
+/* ── Layout wrapper ── */
+.wrapper {
+    max-width: 680px;
+    margin: 0 auto;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* ── Header ── */
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--pink-600);
+    letter-spacing: -0.5px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+}
+
+/* ── Cards ── */
+.card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    border: 1px solid var(--pink-100);
+}
+
+/* ── Goal / Progress ── */
+.goal-container {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    border: 1px solid var(--pink-100);
+    text-align: center;
+}
+
+.goal-container h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.progress-bar {
+    background: var(--pink-100);
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+#progressFill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink-400), var(--pink-600));
+    border-radius: 999px;
+    transition: width 0.5s ease;
+}
+
+#progressText {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+/* ── Form ── */
+.form-container {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    border: 1px solid var(--pink-100);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-container button {
+    grid-column: 1 / -1;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--pink-200);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--pink-50);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #c084a8;
+}
+
+input:focus, select:focus {
+    border-color: var(--pink-500);
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+    background: #fff;
+}
+
+button {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+button:hover  { opacity: 0.9; }
+button:active { transform: scale(0.98); }
+
+/* ── Book list ── */
+ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
     gap: 10px;
 }
 
-#monthlySummary {
-    background-color: #fff0f5;
-    padding: 10px;
-    border-radius: 10px;
-    display: inline-block;
+li {
+    background: var(--surface);
+    border: 1px solid var(--pink-100);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.06);
+    transition: box-shadow 0.2s;
 }
 
-/* 💗 Soft pink edit & delete buttons */
+li:hover {
+    box-shadow: 0 4px 16px rgba(236, 72, 153, 0.13);
+}
+
+li span.book-info {
+    flex: 1;
+    font-size: 0.92rem;
+    color: var(--text);
+}
+
+/* ── Edit / Delete buttons ── */
+.edit-btn, .delete-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: opacity 0.2s, transform 0.1s;
+}
 
 .edit-btn {
-    background-color: #ffb3d9;
-    color: white;
-    padding: 5px 10px;
-    font-size: 12px;
-    border-radius: 6px;
+    background: var(--pink-100);
+    color: var(--pink-600);
 }
 
-.edit-btn:hover {
-    background-color: #ff99cc;
-}
+.edit-btn:hover { background: var(--pink-200); opacity: 1; }
 
 .delete-btn {
-    background-color: #ffc2d1; /* soft pink instead of red */
-    color: white;
-    padding: 5px 10px;
-    font-size: 12px;
-    border-radius: 6px;
+    background: #ffe4ee;
+    color: #be1258;
 }
 
-.delete-btn:hover {
-    background-color: #ff9eb5;
+.delete-btn:hover { background: #ffc9dd; opacity: 1; }
+
+/* ── Monthly summary ── */
+#monthlySummary {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+}
+
+#monthlySummary p {
+    background: var(--pink-50);
+    border: 1px solid var(--pink-100);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--pink-600);
+    text-align: center;
+}
+
+/* ── Year total ── */
+#yearTotal {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--pink-500);
+    text-align: center;
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+#languageSummary {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#languageSummary p {
+    background: var(--pink-50);
+    border: 1px solid var(--pink-100);
+    border-radius: 10px;
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--pink-600);
 }
