@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 Reading Tracker</title>
+    <title>2027 Reading Tracker</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrapper">
 
-    <h1 data-testid="app-title">💗 My 2026 Reading Tracker</h1>
+    <h1 data-testid="app-title">💗 My 2027 Reading Tracker</h1>
 
     <div class="goal-container" data-testid="goal-section">
         <h3>🎯 Goal: 25 Books</h3>
@@ -72,9 +72,48 @@
     </div>
 
     <div class="card" style="text-align:center;">
-        <h2>🌟 Total Books in 2026</h2>
+        <h2>🌟 Total Books in 2027</h2>
         <p id="yearTotal" data-testid="year-total">0</p>
         <div id="languageSummary" data-testid="language-summary"></div>
+    </div>
+
+    <h1 data-testid="savings-title">💰 My 2027 Savings Tracker</h1>
+
+    <div class="form-container savings-form" data-testid="savings-form">
+        <select id="savingsMonth" data-testid="savings-month-select">
+            <option value="">Select Month</option>
+            <option>January</option>
+            <option>February</option>
+            <option>March</option>
+            <option>April</option>
+            <option>May</option>
+            <option>June</option>
+            <option>July</option>
+            <option>August</option>
+            <option>September</option>
+            <option>October</option>
+            <option>November</option>
+            <option>December</option>
+        </select>
+        <input
+            type="number"
+            id="savingsAmount"
+            placeholder="Amount saved (e.g. 150)"
+            min="0"
+            step="0.01"
+            data-testid="savings-amount-input"
+        >
+        <button onclick="addSavings()" data-testid="savings-add-button">Save Amount 💰</button>
+    </div>
+
+    <div class="card">
+        <h2>📅 Monthly Savings</h2>
+        <div id="savingsSummary" data-testid="savings-summary"></div>
+    </div>
+
+    <div class="card" style="text-align:center;">
+        <h2>🏆 Total Saved in 2027</h2>
+        <p id="savingsTotal" data-testid="savings-total">0</p>
     </div>
 
 </div>

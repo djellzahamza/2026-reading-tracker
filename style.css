@@ -257,3 +257,40 @@ li span.book-info {
     font-weight: 500;
     color: var(--pink-600);
 }
+
+/* ── Savings ── */
+.savings-form select,
+.savings-form input {
+    grid-column: 1 / -1;
+}
+
+#savingsSummary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.savings-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--pink-50);
+    border: 1px solid var(--pink-100);
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+.savings-row .savings-info {
+    flex: 1;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--pink-600);
+}
+
+#savingsTotal {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--pink-500);
+    text-align: center;
+    line-height: 1;
+}

@@ -1,7 +1,11 @@
 {
-  "name": "2026-reading-tracker",
+  "name": "2027-reading-tracker",
   "version": "1.0.0",
   "scripts": {
-    "start": "npx live-server --browser=\"Google Chrome\""
+    "start": "npx live-server --port=5500 --browser=\"Google Chrome\""
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.2.0"
   }
 }

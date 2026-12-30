@@ -127,4 +127,73 @@ function renderBooks() {
     renderProgress();
 }
 
+/* ── Savings ── */
+const MONTHS = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+];
+
+let savings = JSON.parse(localStorage.getItem("savings")) || {};
+
+function saveSavings() {
+    localStorage.setItem("savings", JSON.stringify(savings));
+}
+
+function addSavings() {
+    const month  = document.getElementById("savingsMonth").value;
+    const amount = parseFloat(document.getElementById("savingsAmount").value);
+
+    if (!month || isNaN(amount) || amount < 0) {
+        alert("Please pick a month and enter a valid amount 💰");
+        return;
+    }
+
+    savings[month] = amount;
+    saveSavings();
+    renderSavings();
+
+    document.getElementById("savingsMonth").value  = "";
+    document.getElementById("savingsAmount").value = "";
+}
+
+function deleteSavings(month) {
+    if (confirm(`Clear savings for ${month}?`)) {
+        delete savings[month];
+        saveSavings();
+        renderSavings();
+    }
+}
+
+function renderSavings() {
+    const summary = document.getElementById("savingsSummary");
+    summary.innerHTML = "";
+
+    let total = 0;
+
+    MONTHS.forEach(month => {
+        if (!(month in savings)) return;
+        const amount = savings[month];
+        total += amount;
+
+        const label = document.createElement("span");
+        label.className = "savings-info";
+        label.textContent = `${month}: $${amount.toFixed(2)}`;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "delete-btn";
+        deleteBtn.textContent = "🗑";
+        deleteBtn.dataset.testid = `savings-delete-${month.toLowerCase()}`;
+        deleteBtn.onclick = () => deleteSavings(month);
+
+        const row = document.createElement("div");
+        row.className = "savings-row";
+        row.dataset.testid = `savings-row-${month.toLowerCase()}`;
+        row.append(label, deleteBtn);
+        summary.appendChild(row);
+    });
+
+    document.getElementById("savingsTotal").textContent = `$${total.toFixed(2)}`;
+}
+
 renderBooks();
+renderSavings();
